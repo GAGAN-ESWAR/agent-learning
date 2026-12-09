@@ -48,5 +48,6 @@ def get_temperature_by_city(city):
     return get_temperature(lat, lon)
 
 
-for city in ["Visakhapatnam", "Bengaluru", "Delhi"]:
-    print(city, get_temperature_by_city(city))
+if __name__ == "__main__":
+    for city in ["Visakhapatnam", "Bengaluru", "Delhi"]:
+        print(city, get_temperature_by_city(city))

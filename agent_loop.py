@@ -1,0 +1,71 @@
+from google import genai
+from google.genai import types
+from weather import get_temperature_by_city
+from cost import compute_cost
+
+client = genai.Client()
+MODEL = "gemini-3.6-flash"
+MAX_STEPS = 5
+
+weather_tool = {
+    "name": "get_temperature_by_city",
+    "description": "Get the current temperature in Celsius for a city.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "city": {"type": "string", "description": "City name, e.g. Bengaluru"}
+        },
+        "required": ["city"],
+    },
+}
+config = types.GenerateContentConfig(
+    tools=[types.Tool(function_declarations=[weather_tool])]
+)
+
+TOOLS = {"get_temperature_by_city": get_temperature_by_city}
+
+
+def run_tool(call):
+    func = TOOLS.get(call.name)
+    if func is None:
+        return {"error": f"Unknown tool: {call.name}"}
+    try:
+        result = func(**call.args)
+    except Exception as e:
+        return {"error": str(e)}
+    if result is None:
+        return {"error": "Tool failed or found no data"}
+    return {"result": result}
+
+
+def run_agent(question):
+    contents = [types.Content(role="user", parts=[types.Part(text=question)])]
+    total_cost = 0.0
+
+    for step in range(MAX_STEPS):
+        response = client.models.generate_content(
+            model=MODEL, contents=contents, config=config
+        )
+        total_cost += compute_cost(MODEL, response.usage_metadata)
+
+        calls = response.function_calls
+        if not calls:
+            print(f"[done after {step + 1} model calls, cost ${total_cost:.6f}]")
+            return response.text
+
+        contents.append(response.candidates[0].content)
+
+        parts = []
+        for call in calls:
+            print(f"[step {step + 1}] tool: {call.name}({dict(call.args)})")
+            output = run_tool(call)
+            parts.append(
+                types.Part.from_function_response(name=call.name, response=output)
+            )
+        contents.append(types.Content(role="user", parts=parts))
+
+    return "Stopped: too many steps."
+
+
+if __name__ == "__main__":
+    print(run_agent("What is 2+2?"))
