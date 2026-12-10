@@ -1,0 +1,3 @@
+Project plan: finish tool loop by Dec 9.
+Next: RAG over PDFs.
+Remember: never commit the API key.

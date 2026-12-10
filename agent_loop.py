@@ -2,7 +2,7 @@ from google import genai
 from google.genai import types
 from weather import get_temperature_by_city
 from cost import compute_cost
-from tools import calculate
+from tools import calculate, read_file, get_github_repo
 
 client = genai.Client()
 MODEL = "gemini-3.6-flash"
@@ -32,13 +32,40 @@ calc_tool = {
     },
 }
 
+file_tool = {
+    "name": "read_file",
+    "description": "Read a text file from the data folder and return its contents. Use only the file name, e.g. 'notes.txt'.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "filename": {"type": "string", "description": "File name inside the data folder"}
+        },
+        "required": ["filename"],
+    },
+}
+
+github_tool = {
+    "name": "get_github_repo",
+    "description": "Get basic info (description, stars, main language) about a public GitHub repository.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "owner": {"type": "string", "description": "Repo owner, e.g. pytorch"},
+            "repo": {"type": "string", "description": "Repo name, e.g. pytorch"},
+        },
+        "required": ["owner", "repo"],
+    },
+}
+
 config = types.GenerateContentConfig(
-    tools=[types.Tool(function_declarations=[weather_tool, calc_tool])]
+    tools=[types.Tool(function_declarations=[weather_tool, calc_tool, file_tool, github_tool])]
 )
 
 TOOLS = {
     "get_temperature_by_city": get_temperature_by_city,
     "calculate": calculate,
+    "read_file": read_file,
+    "get_github_repo": get_github_repo,
 }
 
 def run_tool(call):
@@ -84,4 +111,4 @@ def run_agent(question):
 
 
 if __name__ == "__main__":
-    print(run_agent("Divide 10 by 0"))
+    print(run_agent("How many stars does the pytorch/pytorch repo have?"))

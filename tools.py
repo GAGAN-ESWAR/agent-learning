@@ -1,5 +1,7 @@
 import ast
 import operator
+from pathlib import Path
+import requests
 
 OPS = {
     ast.Add: operator.add,
@@ -25,6 +27,37 @@ def _eval(node):
 
 def calculate(expression):
     return _eval(ast.parse(expression, mode="eval").body)
+
+
+BASE_DIR = (Path(__file__).parent / "data").resolve()
+MAX_CHARS = 5000
+
+def read_file(filename):
+    path = (BASE_DIR / filename).resolve()
+    if not path.is_relative_to(BASE_DIR):
+        raise ValueError("Access outside the data folder is not allowed")
+    if not path.is_file():
+        raise FileNotFoundError(f"No such file: {filename}")
+    text = path.read_text(encoding="utf-8")
+    if len(text) > MAX_CHARS:
+        text = text[:MAX_CHARS] + "\n...[truncated]"
+    return text
+
+
+def get_github_repo(owner, repo):
+    url = f"https://api.github.com/repos/{owner}/{repo}"
+    response = requests.get(url, timeout=10)
+    if response.status_code == 404:
+        raise ValueError(f"Repo not found: {owner}/{repo}")
+    if response.status_code != 200:
+        raise RuntimeError(f"GitHub returned status {response.status_code}")
+    data = response.json()
+    return {
+        "name": data["full_name"],
+        "description": data["description"],
+        "stars": data["stargazers_count"],
+        "language": data["language"],
+    }
 
 if __name__ == "__main__":
     print(calculate("15/100 * 2340 + 87"))
