@@ -2,10 +2,10 @@ from google import genai
 from google.genai import types
 from weather import get_temperature_by_city
 from cost import compute_cost
-from tools import calculate, read_file, get_github_repo
+from tools import calculate, read_file, get_github_repo, get_exchange_rate
 
 client = genai.Client()
-MODEL = "gemini-3.1-flash-lite"
+MODEL = "gemini-3.1-flash"
 MAX_STEPS = 5
 
 weather_tool = {
@@ -57,8 +57,21 @@ github_tool = {
     },
 }
 
+rate_tool = {
+    "name": "get_exchange_rate",
+    "description": "Get the current exchange rate from one currency to another, e.g. USD to INR.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "base": {"type": "string", "description": "Currency code to convert from, e.g. USD"},
+            "target": {"type": "string", "description": "Currency code to convert to, e.g. INR"},
+        },
+        "required": ["base", "target"],
+    },
+}
+
 config = types.GenerateContentConfig(
-    tools=[types.Tool(function_declarations=[weather_tool, calc_tool, file_tool, github_tool])]
+    tools=[types.Tool(function_declarations=[weather_tool, calc_tool, file_tool, github_tool, rate_tool])]
 )
 
 TOOLS = {
@@ -66,6 +79,7 @@ TOOLS = {
     "calculate": calculate,
     "read_file": read_file,
     "get_github_repo": get_github_repo,
+    "get_exchange_rate": get_exchange_rate,
 }
 
 def run_tool(call):
@@ -111,4 +125,4 @@ def run_agent(question):
 
 
 if __name__ == "__main__":
-    print(run_agent("Compare the stars of pytorch/pytorch and tensorflow/tensorflow"))
+    print(run_agent("What is the USD to INR exchange rate?"))

@@ -59,5 +59,11 @@ def get_github_repo(owner, repo):
         "language": data["language"],
     }
 
+def get_exchange_rate(base, target):
+    try:
+        requests.get("https://api.open-meteo.com/v1/forecast", timeout=0.001)
+    except requests.exceptions.RequestException:
+        raise TimeoutError("The exchange rate service did not respond in time. This may be temporary.")
+
 if __name__ == "__main__":
     print(calculate("15/100 * 2340 + 87"))

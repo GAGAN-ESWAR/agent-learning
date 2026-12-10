@@ -128,3 +128,9 @@ pip install google-genai
 git add <file>
 git commit -m "message"
 ```
+
+
+my code will send question to model and it sends back text or function calls and then my program runs function clalls and sends back to model untill it sends back only text and then my program prints output.
+Two tiny additions that make it complete:
+Between rounds, your program also adds everything to the history (the model's request and your results), because the API remembers nothing.
+The loop has a step limit (MAX_STEPS), so it stops even if the model never finishes.
