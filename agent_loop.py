@@ -5,7 +5,7 @@ from cost import compute_cost
 from tools import calculate, read_file, get_github_repo, get_exchange_rate
 
 client = genai.Client()
-MODEL = "gemini-3.1-flash"
+MODEL = "gemini-3.6-flash"
 MAX_STEPS = 5
 
 weather_tool = {
