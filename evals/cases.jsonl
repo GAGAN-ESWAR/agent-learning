@@ -1,0 +1,5 @@
+{"id": 1, "question": "What is 15% of 2340 plus 87?", "expected_tools": ["calculate"], "expected_contains": "438"}
+{"id": 2, "question": "What's the weather in Bengaluru?", "expected_tools": ["get_temperature_by_city"], "expected_contains": "Bengaluru"}
+{"id": 3, "question": "What is 2+2?", "expected_tools": [], "expected_contains": "4"}
+{"id": 4, "question": "What's the weather in Zzzzxx?", "expected_tools": ["get_temperature_by_city"], "expected_contains": ""}
+{"id": 5, "question": "What is the temperature in Pune multiplied by 3?", "expected_tools": ["get_temperature_by_city", "calculate"], "expected_contains": ""}

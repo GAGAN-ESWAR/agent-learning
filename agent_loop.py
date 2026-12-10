@@ -2,6 +2,7 @@ from google import genai
 from google.genai import types
 from weather import get_temperature_by_city
 from cost import compute_cost
+from tools import calculate
 
 client = genai.Client()
 MODEL = "gemini-3.6-flash"
@@ -18,12 +19,27 @@ weather_tool = {
         "required": ["city"],
     },
 }
+
+calc_tool = {
+    "name": "calculate",
+    "description": "Evaluate an arithmetic expression such as '15/100 * 2340 + 87'. Supports + - * / and **.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "expression": {"type": "string", "description": "The arithmetic expression"}
+        },
+        "required": ["expression"],
+    },
+}
+
 config = types.GenerateContentConfig(
-    tools=[types.Tool(function_declarations=[weather_tool])]
+    tools=[types.Tool(function_declarations=[weather_tool, calc_tool])]
 )
 
-TOOLS = {"get_temperature_by_city": get_temperature_by_city}
-
+TOOLS = {
+    "get_temperature_by_city": get_temperature_by_city,
+    "calculate": calculate,
+}
 
 def run_tool(call):
     func = TOOLS.get(call.name)
@@ -68,4 +84,4 @@ def run_agent(question):
 
 
 if __name__ == "__main__":
-    print(run_agent("What is 2+2?"))
+    print(run_agent("Divide 10 by 0"))
