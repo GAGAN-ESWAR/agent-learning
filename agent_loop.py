@@ -5,7 +5,7 @@ from cost import compute_cost
 from tools import calculate, read_file, get_github_repo
 
 client = genai.Client()
-MODEL = "gemini-3.6-flash"
+MODEL = "gemini-3.1-flash-lite"
 MAX_STEPS = 5
 
 weather_tool = {
@@ -111,4 +111,4 @@ def run_agent(question):
 
 
 if __name__ == "__main__":
-    print(run_agent("How many stars does the pytorch/pytorch repo have?"))
+    print(run_agent("Compare the stars of pytorch/pytorch and tensorflow/tensorflow"))
