@@ -99,6 +99,54 @@ def run_tool(call):
     return {"result": result}
 
 
+CALLS_LOG = Path(__file__).parent / "logs" / "calls.jsonl"
+
+def log_call(record):
+    CALLS_LOG.parent.mkdir(exist_ok=True)
+    with open(CALLS_LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def call_model(contents):
+    start = time.time()
+    record = {
+        "time": datetime.datetime.now().isoformat(timespec="seconds"),
+        "model": MODEL,
+    }
+    try:
+        response = client.models.generate_content(
+            model=MODEL, contents=contents, config=config
+        )
+    except Exception as e:
+        record.update({
+            "input_tokens": None,
+            "output_tokens": None,
+            "cost": 0.0,
+            "latency": round(time.time() - start, 2),
+            "tool": None,
+            "success": False,
+            "error": str(e)[:200],
+        })
+        log_call(record)
+        raise
+
+    usage = response.usage_metadata
+    input_tokens = (usage.prompt_token_count or 0) + (usage.tool_use_prompt_token_count or 0)
+    output_tokens = (usage.total_token_count or 0) - input_tokens
+    requested = [c.name for c in (response.function_calls or [])]
+    record.update({
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "cost": compute_cost(MODEL, usage),
+        "latency": round(time.time() - start, 2),
+        "tool": requested or None,
+        "success": True,
+        "error": None,
+    })
+    log_call(record)
+    return response
+
+
 def run_agent_core(question):
     start = time.time()
     contents = [types.Content(role="user", parts=[types.Part(text=question)])]
@@ -106,9 +154,7 @@ def run_agent_core(question):
     tools_used = []
 
     for step in range(MAX_STEPS):
-        response = client.models.generate_content(
-            model=MODEL, contents=contents, config=config
-        )
+        response = call_model(contents)
         total_cost += compute_cost(MODEL, response.usage_metadata)
 
         calls = response.function_calls
