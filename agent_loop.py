@@ -3,6 +3,7 @@ from google.genai import types
 from weather import get_temperature_by_city
 from cost import compute_cost
 from tools import calculate, read_file, get_github_repo, get_exchange_rate
+import time
 
 client = genai.Client()
 MODEL = "gemini-3.6-flash"
@@ -96,8 +97,10 @@ def run_tool(call):
 
 
 def run_agent(question):
+    start = time.time()
     contents = [types.Content(role="user", parts=[types.Part(text=question)])]
     total_cost = 0.0
+    tools_used = []
 
     for step in range(MAX_STEPS):
         response = client.models.generate_content(
@@ -107,22 +110,36 @@ def run_agent(question):
 
         calls = response.function_calls
         if not calls:
-            print(f"[done after {step + 1} model calls, cost ${total_cost:.6f}]")
-            return response.text
+            return {
+                "answer": response.text,
+                "tools_used": tools_used,
+                "model_calls": step + 1,
+                "cost": total_cost,
+                "seconds": round(time.time() - start, 2),
+            }
 
         contents.append(response.candidates[0].content)
 
         parts = []
         for call in calls:
             print(f"[step {step + 1}] tool: {call.name}({dict(call.args)})")
+            tools_used.append(call.name)
             output = run_tool(call)
             parts.append(
                 types.Part.from_function_response(name=call.name, response=output)
             )
         contents.append(types.Content(role="user", parts=parts))
 
-    return "Stopped: too many steps."
+    return {
+        "answer": "Stopped: too many steps.",
+        "tools_used": tools_used,
+        "model_calls": MAX_STEPS,
+        "cost": total_cost,
+        "seconds": round(time.time() - start, 2),
+    }
 
 
 if __name__ == "__main__":
-    print(run_agent("What is the USD to INR exchange rate?"))
+    result = run_agent("What's the weather in Bengaluru and Mumbai?")
+    print(result["answer"])
+    print({k: v for k, v in result.items() if k != "answer"})
