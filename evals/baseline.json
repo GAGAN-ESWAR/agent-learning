@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-11T22:34:43",
+  "model": "gemini-3.1-flash-lite",
+  "passed": 9,
+  "total": 10,
+  "pass_rate": 90.0,
+  "total_cost": 0.002928,
+  "avg_latency_seconds": 7.67,
+  "cases": [
+    {
+      "id": 1,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 2,
+      "cost": 0.00029775,
+      "seconds": 5.43
+    },
+    {
+      "id": 2,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 2,
+      "cost": 0.0002735,
+      "seconds": 35.21
+    },
+    {
+      "id": 3,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 1,
+      "cost": 0.00011575,
+      "seconds": 2.21
+    },
+    {
+      "id": 4,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 2,
+      "cost": 0.00032825,
+      "seconds": 2.03
+    },
+    {
+      "id": 5,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 3,
+      "cost": 0.0004485,
+      "seconds": 16.57
+    },
+    {
+      "id": 6,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 3,
+      "cost": 0.00046725,
+      "seconds": 6.02
+    },
+    {
+      "id": 7,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 2,
+      "cost": 0.000263,
+      "seconds": 1.44
+    },
+    {
+      "id": 8,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 2,
+      "cost": 0.00027525,
+      "seconds": 4.26
+    },
+    {
+      "id": 9,
+      "status": "pass",
+      "problems": [],
+      "model_calls": 1,
+      "cost": 0.0001555,
+      "seconds": 2.01
+    },
+    {
+      "id": 10,
+      "status": "fail",
+      "problems": [
+        "answer has none of the expected words"
+      ],
+      "model_calls": 2,
+      "cost": 0.0003035,
+      "seconds": 1.51
+    }
+  ]
+}
