@@ -4,9 +4,12 @@ from weather import get_temperature_by_city
 from cost import compute_cost
 from tools import calculate, read_file, get_github_repo, get_exchange_rate
 import time
+import json
+import datetime
+from pathlib import Path
 
 client = genai.Client()
-MODEL = "gemini-3.6-flash"
+MODEL = "gemini-3.1-flash-lite"
 MAX_STEPS = 5
 
 weather_tool = {
@@ -96,7 +99,7 @@ def run_tool(call):
     return {"result": result}
 
 
-def run_agent(question):
+def run_agent_core(question):
     start = time.time()
     contents = [types.Content(role="user", parts=[types.Part(text=question)])]
     total_cost = 0.0
@@ -138,6 +141,25 @@ def run_agent(question):
         "seconds": round(time.time() - start, 2),
     }
 
+
+LOG_FILE = Path(__file__).parent / "logs" / "runs.jsonl"
+
+def log_run(question, result):
+    LOG_FILE.parent.mkdir(exist_ok=True)
+    record = {
+        "time": datetime.datetime.now().isoformat(timespec="seconds"),
+        "model": MODEL,
+        "question": question,
+        **result,
+    }
+    with open(LOG_FILE, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def run_agent(question):
+    result = run_agent_core(question)
+    log_run(question, result)
+    return result
 
 if __name__ == "__main__":
     result = run_agent("What's the weather in Bengaluru and Mumbai?")
