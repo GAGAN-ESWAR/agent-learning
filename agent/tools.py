@@ -29,7 +29,7 @@ def calculate(expression):
     return _eval(ast.parse(expression, mode="eval").body)
 
 
-BASE_DIR = (Path(__file__).parent / "data").resolve()
+BASE_DIR = (Path(__file__).parent.parent / "data").resolve()
 MAX_CHARS = 5000
 
 def read_file(filename):

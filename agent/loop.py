@@ -1,13 +1,14 @@
 from google import genai
 from google.genai import types
-from weather import get_temperature_by_city
-from cost import compute_cost
-from tools import calculate, read_file, get_github_repo, get_exchange_rate
+from agent.weather import get_temperature_by_city
+from agent.cost import compute_cost
+from agent.tools import calculate, read_file, get_github_repo, get_exchange_rate
 import time
 import json
 import datetime
 from pathlib import Path
-from registry import DEFAULT_MODEL
+from agent.registry import DEFAULT_MODEL
+
 
 client = genai.Client()
 MODEL = DEFAULT_MODEL
@@ -100,7 +101,7 @@ def run_tool(call):
     return {"result": result}
 
 
-CALLS_LOG = Path(__file__).parent / "logs" / "calls.jsonl"
+CALLS_LOG = Path(__file__).parent.parent / "logs" / "calls.jsonl"
 
 def log_call(record):
     CALLS_LOG.parent.mkdir(exist_ok=True)
@@ -189,7 +190,7 @@ def run_agent_core(question):
     }
 
 
-LOG_FILE = Path(__file__).parent / "logs" / "runs.jsonl"
+LOG_FILE = Path(__file__).parent.parent / "logs" / "runs.jsonl"
 
 def log_run(question, result):
     LOG_FILE.parent.mkdir(exist_ok=True)

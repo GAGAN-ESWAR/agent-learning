@@ -1,7 +1,7 @@
 from pathlib import Path
 import yaml
 
-REGISTRY_FILE = Path(__file__).parent / "models.yaml"
+REGISTRY_FILE = Path(__file__).parent.parent / "models.yaml"
 
 
 def load_registry():

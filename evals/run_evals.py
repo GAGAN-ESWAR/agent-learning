@@ -3,10 +3,10 @@ import sys
 import time
 import datetime
 from pathlib import Path
-from agent_loop import run_agent, MODEL
+from agent.loop import run_agent, MODEL
 
-CASES_FILE = Path(__file__).parent / "evals" / "cases.jsonl"
-BASELINE_FILE = Path(__file__).parent / "evals" / "baseline.json"
+CASES_FILE = Path(__file__).parent / "cases.jsonl"
+BASELINE_FILE = Path(__file__).parent / "baseline.json"
 DELAY_BETWEEN_CASES = 8   # seconds; keeps us under the free-tier per-minute limit
 
 

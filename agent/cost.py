@@ -1,4 +1,4 @@
-from registry import get_model_info
+from agent.registry import get_model_info
 
 def compute_cost(model, usage):
     info = get_model_info(model)

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from agent_loop import run_agent
+from agent.loop import run_agent
 
 app = FastAPI(title="Research Assistant Agent")
 
