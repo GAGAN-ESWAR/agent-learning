@@ -7,9 +7,10 @@ import time
 import json
 import datetime
 from pathlib import Path
+from registry import DEFAULT_MODEL
 
 client = genai.Client()
-MODEL = "gemini-3.1-flash-lite"
+MODEL = DEFAULT_MODEL
 MAX_STEPS = 5
 
 weather_tool = {

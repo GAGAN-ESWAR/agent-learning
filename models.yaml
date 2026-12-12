@@ -1,0 +1,28 @@
+# USD per 1M tokens, standard paid tier, text input.
+# Source: ai.google.dev/gemini-api/docs/pricing
+default_model: gemini-3.1-flash-lite
+
+models:
+  gemini-3.1-flash-lite:
+    tier: cheap
+    input_per_mtok: 0.25
+    output_per_mtok: 1.50
+    price_checked: "2026-12-08"
+
+  gemini-2.5-flash-lite:
+    tier: cheap
+    input_per_mtok: 0.10
+    output_per_mtok: 0.40
+    price_checked: "2026-12-08"
+
+  gemini-3.5-flash:
+    tier: strong
+    input_per_mtok: 1.50
+    output_per_mtok: 9.00
+    price_checked: "2026-12-08"
+
+  gemini-3.7-flash:
+    tier: strong
+    input_per_mtok: 0.75     # promo price; listed to double on 2027-01-01
+    output_per_mtok: 3.75
+    price_checked: "2026-12-08"
