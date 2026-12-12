@@ -1,0 +1,206 @@
+[
+  {
+    "arxiv_id": "1906.11561v1",
+    "title": "A New Benchmark Dataset for Texture Image Analysis and Surface Defect Detection",
+    "file": "1906.11561v1_A_New_Benchmark_Dataset_for_Texture_Image_Analysis_and_Surfa.pdf",
+    "query": "all:\"surface defect\" AND all:detection"
+  },
+  {
+    "arxiv_id": "2104.14907v2",
+    "title": "Deep Learning Based Steel Pipe Weld Defect Detection",
+    "file": "2104.14907v2_Deep_Learning_Based_Steel_Pipe_Weld_Defect_Detection.pdf",
+    "query": null
+  },
+  {
+    "arxiv_id": "2106.08265v2",
+    "title": "Towards Total Recall in Industrial Anomaly Detection",
+    "file": "2106.08265v2_Towards_Total_Recall_in_Industrial_Anomaly_Detection.pdf",
+    "query": "all:PatchCore"
+  },
+  {
+    "arxiv_id": "2109.11304v1",
+    "title": "Deep Learning Strategies for Industrial Surface Defect Detection Systems",
+    "file": "2109.11304v1_Deep_Learning_Strategies_for_Industrial_Surface_Defect_Detec.pdf",
+    "query": "all:\"surface defect\" AND all:detection"
+  },
+  {
+    "arxiv_id": "2112.04021v1",
+    "title": "A Robust Completed Local Binary Pattern (RCLBP) for Surface Defect Detection",
+    "file": "2112.04021v1_A_Robust_Completed_Local_Binary_Pattern_RCLBP_for_Surface_De.pdf",
+    "query": "all:\"surface defect\" AND all:detection"
+  },
+  {
+    "arxiv_id": "2203.05733v1",
+    "title": "A Survey of Surface Defect Detection of Industrial Products Based on A Small Number of Labeled Data",
+    "file": "2203.05733v1_A_Survey_of_Surface_Defect_Detection_of_Industrial_Products.pdf",
+    "query": "all:\"surface defect\" AND all:detection"
+  },
+  {
+    "arxiv_id": "2205.14852v1",
+    "title": "Benchmarking Unsupervised Anomaly Detection and Localization",
+    "file": "2205.14852v1_Benchmarking_Unsupervised_Anomaly_Detection_and_Localization.pdf",
+    "query": "all:\"MVTec AD\""
+  },
+  {
+    "arxiv_id": "2208.03514v1",
+    "title": "Semiconductor Defect Detection by Hybrid Classical Quantum D",
+    "file": "2208.03514v1_Semiconductor_Defect_Detection_by_Hybrid_Classical_Quantum_D.pdf",
+    "query": null
+  },
+  {
+    "arxiv_id": "2305.14880v1",
+    "title": "Multiresolution Feature Guidance Based Transformer for Anomaly Detection",
+    "file": "2305.14880v1_Multiresolution_Feature_Guidance_Based_Transformer_for_Anoma.pdf",
+    "query": "all:\"MVTec AD\""
+  },
+  {
+    "arxiv_id": "2307.10792v1",
+    "title": "Optimizing PatchCore for Few/many-shot Anomaly Detection",
+    "file": "2307.10792v1_Optimizing_PatchCore_for_Few_many_shot_Anomaly_Detection.pdf",
+    "query": "all:PatchCore"
+  },
+  {
+    "arxiv_id": "2309.06731v1",
+    "title": "Improving Deep Learning based Defect Detection on Window Fra",
+    "file": "2309.06731v1_Improving_Deep_Learning_based_Defect_Detection_on_Window_Fra.pdf",
+    "query": null
+  },
+  {
+    "arxiv_id": "2311.03725v2",
+    "title": "DeepInspect An AI Powered Defect Detection for Manufacturing",
+    "file": "2311.03725v2_DeepInspect_An_AI_Powered_Defect_Detection_for_Manufacturing.pdf",
+    "query": null
+  },
+  {
+    "arxiv_id": "2401.05355v1",
+    "title": "Developing a Resource-Constraint EdgeAI model for Surface Defect Detection",
+    "file": "2401.05355v1_Developing_a_Resource_Constraint_EdgeAI_model_for_Surface_De.pdf",
+    "query": "all:\"surface defect\" AND all:detection"
+  },
+  {
+    "arxiv_id": "2403.04932v2",
+    "title": "Divide and Conquer: High-Resolution Industrial Anomaly Detection via Memory Efficient Tiled Ensemble",
+    "file": "2403.04932v2_Divide_and_Conquer_High_Resolution_Industrial_Anomaly_Detect.pdf",
+    "query": "all:\"anomaly detection\" AND all:industrial"
+  },
+  {
+    "arxiv_id": "2405.13571v4",
+    "title": "Incomplete Multimodal Industrial Anomaly Detection via Cross-Modal Distillation",
+    "file": "2405.13571v4_Incomplete_Multimodal_Industrial_Anomaly_Detection_via_Cross.pdf",
+    "query": "all:\"anomaly detection\" AND all:industrial"
+  },
+  {
+    "arxiv_id": "2406.11507v1",
+    "title": "Prior Normality Prompt Transformer for Multi-class Industrial Image Anomaly Detection",
+    "file": "2406.11507v1_Prior_Normality_Prompt_Transformer_for_Multi_class_Industria.pdf",
+    "query": "all:\"anomaly detection\" AND all:industrial"
+  },
+  {
+    "arxiv_id": "2406.14582v1",
+    "title": "Faster Metallic Surface Defect Detection Using Deep Learning",
+    "file": "2406.14582v1_Faster_Metallic_Surface_Defect_Detection_Using_Deep_Learning.pdf",
+    "query": null
+  },
+  {
+    "arxiv_id": "2408.15113v2",
+    "title": "AnomalousPatchCore: Exploring the Use of Anomalous Samples in Industrial Anomaly Detection",
+    "file": "2408.15113v2_AnomalousPatchCore_Exploring_the_Use_of_Anomalous_Samples_in.pdf",
+    "query": "all:\"anomaly detection\" AND all:industrial"
+  },
+  {
+    "arxiv_id": "2501.09579v1",
+    "title": "Sequential PatchCore: Anomaly Detection for Surface Inspection using Synthetic Impurities",
+    "file": "2501.09579v1_Sequential_PatchCore_Anomaly_Detection_for_Surface_Inspectio.pdf",
+    "query": "all:PatchCore"
+  },
+  {
+    "arxiv_id": "2503.21622v1",
+    "title": "The MVTec AD 2 Dataset: Advanced Scenarios for Unsupervised Anomaly Detection",
+    "file": "2503.21622v1_The_MVTec_AD_2_Dataset_Advanced_Scenarios_for_Unsupervised_A.pdf",
+    "query": "all:\"MVTec AD\""
+  },
+  {
+    "arxiv_id": "2505.10192v1",
+    "title": "Defect Detection in Photolithographic Patterns Using Deep Le",
+    "file": "2505.10192v1_Defect_Detection_in_Photolithographic_Patterns_Using_Deep_Le.pdf",
+    "query": null
+  },
+  {
+    "arxiv_id": "2505.17551v1",
+    "title": "Center-aware Residual Anomaly Synthesis for Multi-class Industrial Anomaly Detection",
+    "file": "2505.17551v1_Center_aware_Residual_Anomaly_Synthesis_for_Multi_class_Indu.pdf",
+    "query": "all:\"anomaly detection\" AND all:industrial"
+  },
+  {
+    "arxiv_id": "2505.19750v2",
+    "title": "SuperAD: A Training-free Anomaly Classification and Segmentation Method for CVPR 2025 VAND 3.0 Workshop Challenge Track 1: Adapt & Detect",
+    "file": "2505.19750v2_SuperAD_A_Training_free_Anomaly_Classification_and_Segmentat.pdf",
+    "query": "all:\"MVTec AD\""
+  },
+  {
+    "arxiv_id": "2505.21152v1",
+    "title": "RoBiS: Robust Binary Segmentation for High-Resolution Industrial Images",
+    "file": "2505.21152v1_RoBiS_Robust_Binary_Segmentation_for_High_Resolution_Industr.pdf",
+    "query": "all:\"MVTec AD\""
+  },
+  {
+    "arxiv_id": "2506.10713v1",
+    "title": "Deep Learning based Multi Project InP Wafer Simulation for U",
+    "file": "2506.10713v1_Deep_Learning_based_Multi_Project_InP_Wafer_Simulation_for_U.pdf",
+    "query": null
+  },
+  {
+    "arxiv_id": "2510.21811v1",
+    "title": "Comparative Analysis of Object Detection Algorithms for Surface Defect Detection",
+    "file": "2510.21811v1_Comparative_Analysis_of_Object_Detection_Algorithms_for_Surf.pdf",
+    "query": "all:\"surface defect\" AND all:detection"
+  },
+  {
+    "arxiv_id": "2603.20288v1",
+    "title": "Efficient Visual Anomaly Detection at the Edge: Enabling Real-Time Industrial Inspection on Resource-Constrained Devices",
+    "file": "2603.20288v1_Efficient_Visual_Anomaly_Detection_at_the_Edge_Enabling_Real.pdf",
+    "query": "all:PatchCore"
+  },
+  {
+    "arxiv_id": "2605.27748v1",
+    "title": "Mahalanobis PatchCore: Covariance-Aware and Streaming-Compatible Industrial Anomaly Detection",
+    "file": "2605.27748v1_Mahalanobis_PatchCore_Covariance_Aware_and_Streaming_Compati.pdf",
+    "query": "all:PatchCore"
+  },
+  {
+    "arxiv_id": "2605.30581v2",
+    "title": "Prior Availability in Industrial Visual Sim-to-Real: A Review of CAD-Guided and CAD-Unavailable Regimes",
+    "file": "2605.30581v2_Prior_Availability_in_Industrial_Visual_Sim_to_Real_A_Review.pdf",
+    "query": "all:\"MVTec AD\""
+  },
+  {
+    "arxiv_id": "2606.07659v1",
+    "title": "Real-Time Industrial Defect Detection on Edge Hardware Using Fine-Tuned YOLOv8: A Systematic Benchmark on the NEU Surface Defect Database and MVTec AD with Automotive & Battery Manufacturing Extensions",
+    "file": "2606.07659v1_Real_Time_Industrial_Defect_Detection_on_Edge_Hardware_Using.pdf",
+    "query": "all:\"MVTec AD\""
+  },
+  {
+    "arxiv_id": "2609.13940v1",
+    "title": "Optimal Transport for Efficient, Unsupervised Anomaly Detection on Industrial Data",
+    "file": "2609.13940v1_Optimal_Transport_for_Efficient_Unsupervised_Anomaly_Detecti.pdf",
+    "query": "all:\"anomaly detection\" AND all:industrial"
+  },
+  {
+    "arxiv_id": "2609.33818v1",
+    "title": "Augmenting Visual Anomaly Detection with Automated Interpretability",
+    "file": "2609.33818v1_Augmenting_Visual_Anomaly_Detection_with_Automated_Interpret.pdf",
+    "query": "all:PatchCore"
+  },
+  {
+    "arxiv_id": "2610.16425v1",
+    "title": "Federated Coreset Subsampling for Distributed Memory Banks",
+    "file": "2610.16425v1_Federated_Coreset_Subsampling_for_Distributed_Memory_Banks.pdf",
+    "query": "all:PatchCore"
+  },
+  {
+    "arxiv_id": "2611.01230v1",
+    "title": "Reproducing INP-Former: Reconstructing Intrinsic Normal Prototypes for Industrial Anomaly Detection",
+    "file": "2611.01230v1_Reproducing_INP_Former_Reconstructing_Intrinsic_Normal_Proto.pdf",
+    "query": "all:\"MVTec AD\""
+  }
+]
