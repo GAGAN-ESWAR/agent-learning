@@ -1,0 +1,11 @@
+{"id": 0, "question": "How does PatchCore reduce the size of its memory bank?", "expected_papers": ["Towards Total Recall"], "must_contain_any": ["coreset"]}
+{"id": 1, "question": "What problem does coreset subsampling solve in PatchCore?", "expected_papers": ["Towards Total Recall"], "must_contain_any": ["redundancy", "inference time"]}
+{"id": 2, "question": "What is the MVTec AD 2 dataset and what does it contain?", "expected_papers": ["MVTec AD 2 Dataset"], "must_contain_any": ["present MVTec AD 2"]}
+{"id": 3, "question": "How does MVTec AD 2 differ from the original MVTec AD?", "expected_papers": ["MVTec AD 2 Dataset"], "must_contain_any": ["illumination"]}
+{"id": 4, "question": "Which methods run on edge devices with limited memory?", "expected_papers": ["Efficient Visual Anomaly Detection at the Edge", "EdgeAI"], "must_contain_any": ["PatchCore-Lite", "PatchCore-Edge"]}
+{"id": 5, "question": "How can anomalous samples be used to improve PatchCore?", "expected_papers": ["AnomalousPatchCore"], "must_contain_any": ["anomalous samples"]}
+{"id": 6, "question": "What metrics are used to evaluate anomaly localization?", "expected_papers": ["Benchmarking Unsupervised", "MVTec AD 2 Dataset", "Towards Total Recall"], "must_contain_any": ["AUROC", "AUCROC", "AU-PRO", "PRO [%]"]}
+{"id": 7, "question": "What advantage does Mahalanobis distance have over Euclidean distance for anomaly scoring?", "expected_papers": ["Mahalanobis PatchCore"], "must_contain_any": ["covariance"]}
+{"id": 8, "question": "How are synthetic defects generated for training?", "expected_papers": ["Sequential PatchCore", "Center-aware Residual", "Photolithographic", "Sim-to-Real"], "must_contain_any": ["synthetic"]}
+{"id": 9, "question": "What does multi-class anomaly detection mean, and why is it harder?", "expected_papers": ["Center-aware", "Prior Normality Prompt", "RoBiS"], "must_contain_any": ["one-class"]}
+{"id": 10, "question": "What is a good recipe for chocolate cake?", "expected_papers": [], "out_of_corpus": true}

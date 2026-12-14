@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-14T11:36:58",
+  "setup": "bge-small-en-v1.5, 384-word chunks, 48 overlap, top 5",
+  "summary": {
+    "paper_recall@5": 0.9,
+    "answer_recall@1": 0.4,
+    "answer_recall@3": 0.8,
+    "answer_recall@5": 0.9
+  },
+  "cases": [
+    {
+      "id": 0,
+      "paper_rank": null,
+      "answer_rank": null,
+      "top_score": 0.763
+    },
+    {
+      "id": 1,
+      "paper_rank": 1,
+      "answer_rank": 1,
+      "top_score": 0.838
+    },
+    {
+      "id": 2,
+      "paper_rank": 1,
+      "answer_rank": 2,
+      "top_score": 0.819
+    },
+    {
+      "id": 3,
+      "paper_rank": 4,
+      "answer_rank": 5,
+      "top_score": 0.759
+    },
+    {
+      "id": 4,
+      "paper_rank": 1,
+      "answer_rank": 2,
+      "top_score": 0.747
+    },
+    {
+      "id": 5,
+      "paper_rank": 1,
+      "answer_rank": 1,
+      "top_score": 0.838
+    },
+    {
+      "id": 6,
+      "paper_rank": 1,
+      "answer_rank": 2,
+      "top_score": 0.793
+    },
+    {
+      "id": 7,
+      "paper_rank": 1,
+      "answer_rank": 1,
+      "top_score": 0.78
+    },
+    {
+      "id": 8,
+      "paper_rank": 1,
+      "answer_rank": 1,
+      "top_score": 0.791
+    },
+    {
+      "id": 9,
+      "paper_rank": 2,
+      "answer_rank": 3,
+      "top_score": 0.835
+    },
+    {
+      "id": 10,
+      "out_of_corpus": true,
+      "top_score": 0.494
+    }
+  ]
+}

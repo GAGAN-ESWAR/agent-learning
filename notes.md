@@ -137,6 +137,3 @@ The loop has a step limit (MAX_STEPS), so it stops even if the model never finis
 
 
 An agent is a loop where a model chooses actions, my code executes them safely, and the results are fed back until the task is done.
-
-
-question 1: fails with natural wording, succeeds with paper vocabulary.
