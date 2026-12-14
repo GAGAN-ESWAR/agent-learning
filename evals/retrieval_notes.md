@@ -27,3 +27,8 @@ Good 4 (0b, 1, 8, 10), Partial 5 (4, 5, 7, 9), Fail 3 (0, 3, 6).
 5. Generic words ("metrics", "multi-class") pull intros instead of the specific passage (6, 9).
 6. Score is not a reliable relevance signal (6 failed at 0.793) but separates out-of-corpus questions (10: 0.49).
 7. Corpus gap: the original MVTec AD paper is not in data/papers.
+
+## Known generation failure
+"Who invented the Transformer architecture?" with the gate off: the model answers
+"Ref. [23] first proposed the Transformer", repeating a reference number instead of
+"Not found". Mitigations: score gate (0.553 < 0.6), plus unanswerable cases in the eval set.
