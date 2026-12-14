@@ -246,6 +246,6 @@ def run_agent(question):
     return result
 
 if __name__ == "__main__":
-    result = run_agent("What is a good recipe for chocolate cake?")
+    result = run_agent("Who invented the Transformer architecture?")
     print(result["answer"])
     print({k: v for k, v in result.items() if k != "answer"})
