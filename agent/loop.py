@@ -8,6 +8,7 @@ import json
 import datetime
 from pathlib import Path
 from agent.registry import DEFAULT_MODEL
+from agent.rag.tool import search_papers
 
 
 client = genai.Client()
@@ -76,8 +77,42 @@ rate_tool = {
     },
 }
 
+search_tool = {
+    "name": "search_papers",
+    "description": (
+        "Search a collection of research papers on industrial anomaly detection, "
+        "visual inspection and defect detection (PatchCore, MVTec AD, memory banks, "
+        "edge deployment, synthetic defects, and similar). Returns the most relevant "
+        "passages with paper title and page numbers. Use for any question about what "
+        "these papers say."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "query": {
+                "type": "string",
+                "description": "A focused search query using the technical terms the papers are likely to use. Rewrite the user's question if needed.",
+            }
+        },
+        "required": ["query"],
+    },
+}
+
+SYSTEM = (
+    "You are a research assistant with tools. "
+    "For questions about the anomaly detection papers, call search_papers and answer "
+    "using ONLY the returned passages. Cite every claim as [Paper title, p. X]. "
+    "Answer only if a passage states the answer explicitly. If search_papers finds "
+    "nothing relevant, or the passages do not state the answer, reply exactly: "
+    "'Not found in the provided papers.' Never answer paper questions from memory. "
+    "For other questions, use the other tools or answer normally."
+)
+
 config = types.GenerateContentConfig(
-    tools=[types.Tool(function_declarations=[weather_tool, calc_tool, file_tool, github_tool, rate_tool])]
+    tools=[types.Tool(function_declarations=[
+        weather_tool, calc_tool, file_tool, github_tool, rate_tool, search_tool
+    ])],
+    system_instruction=SYSTEM,
 )
 
 TOOLS = {
@@ -86,6 +121,7 @@ TOOLS = {
     "read_file": read_file,
     "get_github_repo": get_github_repo,
     "get_exchange_rate": get_exchange_rate,
+    "search_papers": search_papers,
 }
 
 def run_tool(call):
@@ -210,6 +246,6 @@ def run_agent(question):
     return result
 
 if __name__ == "__main__":
-    result = run_agent("What's the weather in Bengaluru and Mumbai?")
+    result = run_agent("What is a good recipe for chocolate cake?")
     print(result["answer"])
     print({k: v for k, v in result.items() if k != "answer"})
