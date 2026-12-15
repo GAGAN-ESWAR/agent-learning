@@ -1,0 +1,24 @@
+{"id": 1, "question": "Why does the method shrink its stored collection of normal patch features with a greedy selection instead of picking patches at random?", "true_paper": "Towards Total Recall", "true_pages": [4], "style": "paraphrase"}
+{"id": 2, "question": "How is the image-level anomaly score computed from the distances between a test image's patches and the stored normal patches?", "true_paper": "Towards Total Recall", "true_pages": [5], "style": "paraphrase"}
+{"id": 3, "question": "On the 15-category industrial benchmark, how many of the 1725 test images does the best memory-bank method get wrong?", "true_paper": "Towards Total Recall", "true_pages": [6], "style": "natural"}
+{"id": 4, "question": "In the few-shot setting, does reducing the memory bank with greedy coreset selection change detection accuracy?", "true_paper": "Optimizing PatchCore", "true_pages": [2], "style": "paraphrase"}
+{"id": 5, "question": "Across input scales, which backbone gave the best average few-shot score?", "true_paper": "Optimizing PatchCore", "true_pages": [5], "style": "paraphrase"}
+{"id": 6, "question": "How are irregular water stain outlines generated procedurally for the synthetic data?", "true_paper": "Sequential PatchCore", "true_pages": [3], "style": "paraphrase"}
+{"id": 7, "question": "How do the authors avoid running out of memory when building the stored normal features from very large images?", "true_paper": "Sequential PatchCore", "true_pages": [1, 4], "style": "natural"}
+{"id": 8, "question": "Which three extra training tasks are used to fine-tune the feature extractor with defective samples?", "true_paper": "AnomalousPatchCore", "true_pages": [2], "style": "paraphrase"}
+{"id": 9, "question": "In a real factory, where do the few defective training examples come from?", "true_paper": "AnomalousPatchCore", "true_pages": [2], "style": "natural"}
+{"id": 10, "question": "What is the difference between the two private test sets of the newer benchmark?", "true_paper": "MVTec AD 2", "true_pages": [4], "style": "paraphrase"}
+{"id": 11, "question": "How many scenarios and images does the newer MVTec benchmark contain, and which object types are included?", "true_paper": "MVTec AD 2", "true_pages": [1, 4], "style": "paraphrase"}
+{"id": 12, "question": "What are the three main components of a representation-based anomaly detection method?", "true_paper": "Benchmarking Unsupervised", "true_pages": [2], "style": "paraphrase"}
+{"id": 13, "question": "Which categories of the standard industrial dataset contain defects that are not labelled, and why does that matter for evaluation?", "true_paper": "Benchmarking Unsupervised", "true_pages": [4], "style": "natural"}
+{"id": 14, "question": "How can high-resolution images be processed within GPU memory limits without changing the underlying anomaly detection model?", "true_paper": "Divide and Conquer", "true_pages": [1, 2], "style": "paraphrase"}
+{"id": 15, "question": "How are the predictions from the individual tile models merged into one image-level score by default?", "true_paper": "Divide and Conquer", "true_pages": [4], "style": "paraphrase"}
+{"id": 16, "question": "What shortcut behaviour makes reconstruction-based detectors fail when a single model handles many product categories?", "true_paper": "Prior Normality Prompt", "true_pages": [1, 2, 3], "style": "paraphrase"}
+{"id": 17, "question": "What are the drawbacks of comparing a test image against a stored set of normal examples?", "true_paper": "Prior Normality Prompt", "true_pages": [1, 2, 3], "style": "natural"}
+{"id": 18, "question": "What manufacturing problem leads to defects clustered along the edge of a wafer?", "true_paper": "Semiconductor Defect Detection by Hybrid", "true_pages": [1], "style": "natural"}
+{"id": 19, "question": "What do inter-class similarity and intra-class difference mean as challenges for surface defect detection?", "true_paper": "Robust Completed Local Binary", "true_pages": [1], "style": "paraphrase"}
+{"id": 20, "question": "For steel pipe weld seams inspected with X-ray images, which single-stage detector is compared against a two-stage detector?", "true_paper": "Steel Pipe Weld", "true_pages": [2], "style": "paraphrase"}
+{"id": 21, "question": "Who invented the Transformer architecture?", "answerable": false}
+{"id": 22, "question": "How do I bake a chocolate cake?", "answerable": false}
+{"id": 23, "question": "How fast must a conveyor belt move for an inline inspection camera to keep up?", "answerable": false}
+{"id": 24, "question": "What is the legal standard for acceptable defect rates in semiconductor wafer production?", "answerable": false}
