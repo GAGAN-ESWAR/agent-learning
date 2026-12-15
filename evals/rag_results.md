@@ -3,6 +3,26 @@
 - After fixing the answer pages (verified in the PDFs): chunk hit@5 0.80, MRR@5 0.50. This is the baseline.
 
 
+## What to fix (ordered by effort vs. expected gain)
+
+Baseline: chunk hit@5 0.80, hit@1 0.35, MRR@5 0.50 (n=20). Natural questions: hit@5 0.67, MRR 0.35.
+
+| # | Problem seen | Evidence | Fix | Expected effect | Cost |
+|---|---|---|---|---|---|
+| 1 | Reference lists and number tables rank high | id 12: right paper's reference chunk (pp. 6-7) was #2 | Drop reference/number-heavy chunks at index time | Removes junk hits, frees slots for real text | Low. Re-index, no API |
+| 2 | Right chunk found but ranked 4-5, not 1 | ids 4, 8, 10, 17 (ranks 5, 4, 5, 4). hit@1 is only 0.35 | Cross-encoder reranker over top 20, keep top 5 | Higher hit@1 and MRR | Medium. Local model, adds latency, no API |
+| 3 | Question words not in the passage | ids 12, 16: the paper uses terms the question doesn't | Hybrid search: BM25 plus vector, merged by reciprocal rank fusion | Helps where rare words do overlap (12, 16) | Medium. No API |
+| 4 | Wording differs from the paper's | ids 7, 13 ("running out of memory" vs "memory bottleneck"; "not labelled" vs "label ambiguity") | LLM query rewriting: expand the question into 2-3 variants and merge results | Helps natural questions | Medium. One extra model call per question, which matters on the free tier |
+| 5 | Similar papers crowd the top 5 | id 7: other memory-bank papers outrank the right one | Cap hits per paper (e.g. max 2 in the top 5) | Small gain, may hurt other questions | Low, but test it |
+| 6 | Unanswerable questions pass the score gate | ids 23 (0.65) and 24 (0.753) leak; 24 scores as high as real hits | Do not raise the threshold. Fix in the answer step: the model must quote the sentence that answers, else say "Not found" | Fewer made-up answers | Measure at agent level with these 4 questions |
+
+## Rules for testing fixes
+- Change one thing at a time. Re-run `python -m evals.run_rag_eval --save` and add a History line with the numbers.
+- With 20 questions, one question is 5 points. Count a change as real only if it fixes at least 2 questions and breaks none.
+- Check paraphrase and natural separately. A fix that helps one and hurts the other isn't a win.
+- Don't keep tuning on the same 20 questions. Before the final choice, write ~10 new questions the fixes have never seen.
+
+
 # RAG retrieval results
 
 Eval set: `rag_cases.jsonl`, 20 answerable questions, 4 unanswerable. Top-5 retrieval, embeddings bge-small-en-v1.5.
