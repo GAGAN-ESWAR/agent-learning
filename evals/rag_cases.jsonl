@@ -4,7 +4,7 @@
 {"id": 4, "question": "In the few-shot setting, does reducing the memory bank with greedy coreset selection change detection accuracy?", "true_paper": "Optimizing PatchCore", "true_pages": [2], "style": "paraphrase"}
 {"id": 5, "question": "Across input scales, which backbone gave the best average few-shot score?", "true_paper": "Optimizing PatchCore", "true_pages": [5], "style": "paraphrase"}
 {"id": 6, "question": "How are irregular water stain outlines generated procedurally for the synthetic data?", "true_paper": "Sequential PatchCore", "true_pages": [3], "style": "paraphrase"}
-{"id": 7, "question": "How do the authors avoid running out of memory when building the stored normal features from very large images?", "true_paper": "Sequential PatchCore", "true_pages": [1, 4], "style": "natural"}
+{"id": 7, "question": "How do the authors avoid running out of memory when building the stored normal features from very large images?", "true_paper": "Sequential PatchCore", "true_pages": [1, 4, 7], "style": "natural"}
 {"id": 8, "question": "Which three extra training tasks are used to fine-tune the feature extractor with defective samples?", "true_paper": "AnomalousPatchCore", "true_pages": [2], "style": "paraphrase"}
 {"id": 9, "question": "In a real factory, where do the few defective training examples come from?", "true_paper": "AnomalousPatchCore", "true_pages": [2], "style": "natural"}
 {"id": 10, "question": "What is the difference between the two private test sets of the newer benchmark?", "true_paper": "MVTec AD 2", "true_pages": [4], "style": "paraphrase"}

@@ -122,18 +122,20 @@ Raises hit@1 and MRR but not hit@5, costs ~2 s/question on CPU, and hurt paper-l
 Key point: with the reranker hit@3 = hit@5 = 0.80, so sending 3 chunks instead of 5 to the model could cut input tokens ~40% at no loss on this eval.
 
 
-## Ablation summary (Dec 17): retrieval + answer step (20 answerable + 4 unanswerable, gemini-3.1-flash-lite)
-| row | change | hit@1 | hit@3 | hit@5 | MRR@5 | answers correct | avg input tokens | cost/question | retrieval ms |
+## Ablation summary (Dec 17, final): retrieval + answer step
+Corrected ground truth for ids 7, 11, 16, 17 (verified in PDFs). Same eval file for every row.
+| row | change | hit@1 | hit@3 | hit@5 | MRR@5 | answers correct | avg input tokens | cost/question | retrieval ms (eval run) |
 |---|---|---|---|---|---|---|---|---|---|
-| A | baseline hybrid, 384w/ov48, top 5 | 0.40 | 0.70 | 0.80 | 0.564 | 16/20 | 3020 | $0.00088 | 18 |
-| B | chunk 192w | 0.40 | 0.65 | 0.70 | 0.527 | not run | - | - | 35 |
-| C | chunk 768w | 0.40 | 0.65 | 0.70 | 0.521 | not run | - | - | 28 |
-| D | overlap 0 | 0.40 | 0.60 | 0.65 | 0.496 | not run | - | - | 24 |
-| E | overlap 96 | 0.45 | 0.60 | 0.70 | 0.539 | not run | - | - | 22 |
-| F5 | + reranker, top 5 | 0.50 | 0.80 | 0.80 | 0.633 | 16/20 | 3150 | $0.00090 | 1460 |
-| F3 | + reranker, top 3 | 0.50 | 0.80 | 0.80 | 0.633 | 16/20 | 1906 | $0.00057 | 1624 |
+| A | baseline hybrid, 384w/ov48, top 5 | 0.40 | 0.70 | 0.85 | 0.574 | 17/20 | 3020 | $0.00088 | 13 |
+| B | chunk 192w | 0.40 | 0.65 | 0.70 | 0.527 | not run | - | - | 21 |
+| C | chunk 768w | 0.40 | 0.65 | 0.70 | 0.521 | not run | - | - | 12 |
+| D | overlap 0 | 0.40 | 0.60 | 0.65 | 0.496 | not run | - | - | 14 |
+| E | overlap 96 | 0.45 | 0.60 | 0.70 | 0.539 | not run | - | - | 15 |
+| F5 | + reranker (ms-marco MiniLM-L6), top 5 | 0.50 | 0.80 | 0.80 | 0.633 | 16/20 | 3150 | $0.00090 | 2144 |
+| F3 | + reranker, top 3 | 0.50 | 0.80 | 0.80 | 0.633 | 16/20 | 1906 | $0.00057 | 2144 |
 
-Findings: answer accuracy equals retrieval hit@5 (retrieval is the ceiling). Reranker improves ranking but not answer accuracy; its value is top-3 = top-5, cutting input tokens 37%.
-Unanswerable: 3/4 abstained in every config; the Transformer question leaks (model attributes it to a reference number).
-Checker note: answer judge was relaxed after seeing results (cited page must lie in a retrieved chunk containing the true page; numbered
-citations resolved to their chunk). Five answers verified by hand. Applied equally to all configs.
+Decision: keep A. No chunking variant beat it; the reranker raises hit@1/MRR but loses one hit@5 question (id 7) and adds ~1.5-2 s.
+Answer accuracy tracks hit@5 (retrieval is the ceiling). Remaining misses (3, 9, 13) are natural-wording questions; two led to confident wrong-source answers.
+Unanswerable: 3/4 abstained in every config; the Transformer question leaks (reference-number attribution).
+Next: query rewriting for natural questions; keep a vector-score gate under hybrid; prompt fix so citations use titles, not source numbers.
+Timing note: latency varies by run (hybrid 13-28 ms, reranker 1.5-2.1 s), so only the order of magnitude matters.

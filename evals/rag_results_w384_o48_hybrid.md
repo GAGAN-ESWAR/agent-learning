@@ -1,6 +1,6 @@
 # RAG retrieval results
 
-Method: **w384_o48_hybrid**. Eval set: `rag_cases.jsonl`, 20 answerable questions. Top-5 retrieval. Avg retrieval latency: 28 ms.
+Method: **w384_o48_hybrid**. Eval set: `rag_cases.jsonl`, 20 answerable questions. Top-5 retrieval. Avg retrieval latency: 13 ms.
 
 ## Chunk-level (true paper AND true page inside the chunk's page range)
 
@@ -8,8 +8,8 @@ Method: **w384_o48_hybrid**. Eval set: `rag_cases.jsonl`, 20 answerable question
 |---|---|
 | hit@1 | 0.400 |
 | hit@3 | 0.700 |
-| hit@5 | 0.800 |
-| mrr@5 | 0.564 |
+| hit@5 | 0.850 |
+| mrr@5 | 0.574 |
 
 ## Paper-level (true paper anywhere in top-k)
 
@@ -24,7 +24,7 @@ Method: **w384_o48_hybrid**. Eval set: `rag_cases.jsonl`, 20 answerable question
 
 | style | hit@1 | hit@3 | hit@5 | mrr@5 |
 |---|---|---|---|---|
-| natural | 0.000 | 0.333 | 0.333 | 0.167 |
+| natural | 0.000 | 0.333 | 0.500 | 0.200 |
 | paraphrase | 0.571 | 0.857 | 1.000 | 0.735 |
 
 ## Per-question ranks
@@ -37,7 +37,7 @@ Method: **w384_o48_hybrid**. Eval set: `rag_cases.jsonl`, 20 answerable question
 | 4 | paraphrase | 5 | 3 |
 | 5 | paraphrase | 1 | 1 |
 | 6 | paraphrase | 1 | 1 |
-| 7 | natural | None | 2 |
+| 7 | natural | 5 | 2 |
 | 8 | paraphrase | 1 | 1 |
 | 9 | natural | None | None |
 | 10 | paraphrase | 2 | 1 |

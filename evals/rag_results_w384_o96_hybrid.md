@@ -1,6 +1,6 @@
 # RAG retrieval results
 
-Method: **w384_o96_hybrid**. Eval set: `rag_cases.jsonl`, 20 answerable questions. Top-5 retrieval. Avg retrieval latency: 22 ms.
+Method: **w384_o96_hybrid**. Eval set: `rag_cases.jsonl`, 20 answerable questions. Top-5 retrieval. Avg retrieval latency: 15 ms.
 
 ## Chunk-level (true paper AND true page inside the chunk's page range)
 
