@@ -87,3 +87,17 @@ Each question has one true source, so recall@k equals hit rate@k here.
 | 18 | natural | 1 | 1 |
 | 19 | paraphrase | 1 | 1 |
 | 20 | paraphrase | 2 | 1 |
+
+
+## Hybrid search comparison (Dec 17)
+Methods: vector (bge-small cosine), BM25 (rank_bm25), hybrid (RRF, k=60, pool 20 each). Same 20 questions.
+
+| method | hit@1 | hit@3 | hit@5 | MRR@5 | natural hit@5 | paraphrase hit@5 |
+|---|---|---|---|---|---|---|
+| vector | 0.35 | 0.60 | 0.80 | 0.50 | 0.67 | 0.86 |
+| bm25 | 0.30 | 0.60 | 0.65 | 0.44 | 0.17 | 0.86 |
+| hybrid | 0.40 | 0.70 | 0.80 | 0.56 | 0.33 | 1.00 |
+
+Hybrid wins vs vector: ids 2, 8, 10, 12, 14, 16, 17. Vector wins vs hybrid: 3, 9, 11, 18. All miss: 7, 13.
+Takeaways: hybrid improves ranking (MRR +0.06, hit@3 +0.10) and fixes keyword-style misses (12, 16) but loses two
+natural-wording hits (3, 9) because BM25 has no synonyms. Next: query rewriting for 7 and 13, and test a vector-weighted fusion on held-out questions.

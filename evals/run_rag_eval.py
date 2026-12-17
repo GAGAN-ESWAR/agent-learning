@@ -2,7 +2,11 @@ import json
 import sys
 from pathlib import Path
 
-from agent.rag.search import search
+from agent.rag.search import search as vector_search
+from agent.rag.bm25 import search_bm25
+from agent.rag.hybrid import search_hybrid
+
+METHODS = {"vector": vector_search, "bm25": search_bm25, "hybrid": search_hybrid}
 
 CASES_FILE = Path(__file__).parent / "rag_cases.jsonl"
 RESULTS_FILE = Path(__file__).parent / "rag_results.md"
@@ -64,6 +68,13 @@ def summarize(ranks):
 
 
 def main():
+    method = "vector"
+    if "--method" in sys.argv:
+        method = sys.argv[sys.argv.index("--method") + 1]
+    search = METHODS[method]
+    out_file = RESULTS_FILE if method == "vector" else RESULTS_FILE.with_name(f"rag_results_{method}.md")
+    print(f"Method: {method}\n")
+
     cases = load_cases()
     answerable = [c for c in cases if c.get("answerable", True)]
     unanswerable = [c for c in cases if not c.get("answerable", True)]
@@ -87,13 +98,17 @@ def main():
         r = [chunk_ranks[i] for i in range(len(styles)) if styles[i] == s]
         by_style[s] = summarize(r)
 
-    print("\n--- Unanswerable ---")
     top_scores = []
-    for c in unanswerable:
-        top = search(c["question"], k=1)[0]
-        top_scores.append(top["score"])
-        gate = "blocked" if top["score"] < MIN_SCORE else "LEAKS THROUGH"
-        print(f"{c['id']:>3} top score {top['score']:.3f}  {gate}  {c['question'][:55]}")
+    if method == "vector":
+        # the 0.6 gate only makes sense for cosine scores
+        print("\n--- Unanswerable ---")
+        for c in unanswerable:
+            top = search(c["question"], k=1)[0]
+            top_scores.append(top["score"])
+            gate = "blocked" if top["score"] < MIN_SCORE else "LEAKS THROUGH"
+            print(f"{c['id']:>3} top score {top['score']:.3f}  {gate}  {c['question'][:55]}")
+    else:
+        unanswerable = []
 
     print(f"\nChunk-level (true paper + true page), n={len(answerable)}")
     for name, v in chunk.items():
@@ -106,17 +121,16 @@ def main():
 
     if "--save" in sys.argv:
         write_results(answerable, chunk, paper, by_style, unanswerable, top_scores,
-                      chunk_ranks, paper_ranks)
-        print(f"\nSaved to {RESULTS_FILE}")
+                      chunk_ranks, paper_ranks, out_file, method)
+        print(f"\nSaved to {out_file}")
 
 
 def write_results(answerable, chunk, paper, by_style, unanswerable, top_scores,
-                  chunk_ranks, paper_ranks):
+                  chunk_ranks, paper_ranks, out_file, method):
     lines = []
     lines.append("# RAG retrieval results\n")
-    lines.append(f"Eval set: `rag_cases.jsonl`, {len(answerable)} answerable questions, "
-                 f"{len(unanswerable)} unanswerable. Top-{K} retrieval, embeddings bge-small-en-v1.5.\n")
-    lines.append("Each question has one true source, so recall@k equals hit rate@k here.\n")
+    lines.append(f"Method: **{method}**. Eval set: `rag_cases.jsonl`, {len(answerable)} answerable questions. "
+                 f"Top-{K} retrieval.\n")
     lines.append("## Chunk-level (true paper AND true page inside the chunk's page range)\n")
     lines.append("| metric | value |\n|---|---|")
     for name, v in chunk.items():
@@ -129,15 +143,16 @@ def write_results(answerable, chunk, paper, by_style, unanswerable, top_scores,
     lines.append("| style | hit@1 | hit@3 | hit@5 | mrr@5 |\n|---|---|---|---|---|")
     for s, v in by_style.items():
         lines.append(f"| {s} | {v['hit@1']:.3f} | {v['hit@3']:.3f} | {v['hit@5']:.3f} | {v['mrr@5']:.3f} |")
-    lines.append("\n## Unanswerable questions (top score vs gate 0.6)\n")
-    lines.append("| id | top score | result |\n|---|---|---|")
-    for c, s in zip(unanswerable, top_scores):
-        lines.append(f"| {c['id']} | {s:.3f} | {'blocked' if s < MIN_SCORE else 'leaks through'} |")
+    if unanswerable:
+        lines.append("\n## Unanswerable questions (top score vs gate 0.6)\n")
+        lines.append("| id | top score | result |\n|---|---|---|")
+        for c, s in zip(unanswerable, top_scores):
+            lines.append(f"| {c['id']} | {s:.3f} | {'blocked' if s < MIN_SCORE else 'leaks through'} |")
     lines.append("\n## Per-question ranks\n")
     lines.append("| id | style | chunk rank | paper rank |\n|---|---|---|---|")
     for c, cr, pr in zip(answerable, chunk_ranks, paper_ranks):
         lines.append(f"| {c['id']} | {c['style']} | {cr} | {pr} |")
-    RESULTS_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
