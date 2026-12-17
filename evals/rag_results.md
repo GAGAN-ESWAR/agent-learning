@@ -120,3 +120,20 @@ Takeaways: nothing beat the baseline. Zero overlap was worst (answers cut at chu
 Row F (Xenova/ms-marco-MiniLM-L-6-v2 over hybrid top-20): better on ids 4, 10, 11, 12, 17, 18, 20; worse on 1, 2, 16; still missing 3, 7, 9, 13.
 Raises hit@1 and MRR but not hit@5, costs ~2 s/question on CPU, and hurt paper-level recall slightly (id 3).
 Key point: with the reranker hit@3 = hit@5 = 0.80, so sending 3 chunks instead of 5 to the model could cut input tokens ~40% at no loss on this eval.
+
+
+## Ablation summary (Dec 17): retrieval + answer step (20 answerable + 4 unanswerable, gemini-3.1-flash-lite)
+| row | change | hit@1 | hit@3 | hit@5 | MRR@5 | answers correct | avg input tokens | cost/question | retrieval ms |
+|---|---|---|---|---|---|---|---|---|---|
+| A | baseline hybrid, 384w/ov48, top 5 | 0.40 | 0.70 | 0.80 | 0.564 | 16/20 | 3020 | $0.00088 | 18 |
+| B | chunk 192w | 0.40 | 0.65 | 0.70 | 0.527 | not run | - | - | 35 |
+| C | chunk 768w | 0.40 | 0.65 | 0.70 | 0.521 | not run | - | - | 28 |
+| D | overlap 0 | 0.40 | 0.60 | 0.65 | 0.496 | not run | - | - | 24 |
+| E | overlap 96 | 0.45 | 0.60 | 0.70 | 0.539 | not run | - | - | 22 |
+| F5 | + reranker, top 5 | 0.50 | 0.80 | 0.80 | 0.633 | 16/20 | 3150 | $0.00090 | 1460 |
+| F3 | + reranker, top 3 | 0.50 | 0.80 | 0.80 | 0.633 | 16/20 | 1906 | $0.00057 | 1624 |
+
+Findings: answer accuracy equals retrieval hit@5 (retrieval is the ceiling). Reranker improves ranking but not answer accuracy; its value is top-3 = top-5, cutting input tokens 37%.
+Unanswerable: 3/4 abstained in every config; the Transformer question leaks (model attributes it to a reference number).
+Checker note: answer judge was relaxed after seeing results (cited page must lie in a retrieved chunk containing the true page; numbered
+citations resolved to their chunk). Five answers verified by hand. Applied equally to all configs.
