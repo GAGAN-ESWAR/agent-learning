@@ -4,6 +4,7 @@ from pathlib import Path
 
 import chromadb
 from fastembed import TextEmbedding
+from fastembed.rerank.cross_encoder import TextCrossEncoder
 from rank_bm25 import BM25Okapi
 
 from agent.rag.index import MODEL_NAME, COLLECTION
@@ -11,8 +12,10 @@ from agent.rag.index import MODEL_NAME, COLLECTION
 ROOT = Path(__file__).parent.parent.parent
 VARIANTS_DIR = ROOT / "data" / "variants"
 RRF_K = 60
+RERANK_MODEL = "Xenova/ms-marco-MiniLM-L-6-v2"
 
 _model = None
+_reranker = None
 _variants = {}
 
 
@@ -21,6 +24,13 @@ def _get_model():
     if _model is None:
         _model = TextEmbedding(MODEL_NAME)
     return _model
+
+
+def _get_reranker():
+    global _reranker
+    if _reranker is None:
+        _reranker = TextCrossEncoder(RERANK_MODEL)
+    return _reranker
 
 
 def tokenize(text):
@@ -85,9 +95,21 @@ class Variant:
             results.append(h)
         return results
 
+    def rerank(self, query, k=5, pool=20):
+        # stage 1: hybrid gives 20 candidates. stage 2: cross-encoder rescores them.
+        candidates = self.hybrid(query, k=pool, pool=pool)
+        scores = list(_get_reranker().rerank(query, [c["text"] for c in candidates]))
+        order = sorted(range(len(candidates)), key=lambda i: scores[i], reverse=True)[:k]
+        results = []
+        for i in order:
+            h = dict(candidates[i])
+            h["score"] = float(scores[i])
+            results.append(h)
+        return results
+
 
 def get_methods(name):
     if name not in _variants:
         _variants[name] = Variant(name)
     v = _variants[name]
-    return {"vector": v.vector, "bm25": v.keyword, "hybrid": v.hybrid}
+    return {"vector": v.vector, "bm25": v.keyword, "hybrid": v.hybrid, "rerank": v.rerank}

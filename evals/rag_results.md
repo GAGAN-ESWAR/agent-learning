@@ -113,3 +113,10 @@ natural-wording hits (3, 9) because BM25 has no synonyms. Next: query rewriting 
 | E overlap 96 | 908 | 1.79 | 0.45 | 0.60 | 0.70 | 0.539 | 0.33 | 0.86 | 22 |
 
 Takeaways: nothing beat the baseline. Zero overlap was worst (answers cut at chunk boundaries). 768-word chunks lost even with a wider page range (and exceed the 512-token embedder limit). Natural-question hit rate did not respond to chunking, so that is a retrieval-wording problem.
+
+
+| F + reranker (on A) | 788 | 1.78 | 0.50 | 0.80 | 0.80 | 0.633 | 0.33 | 1.00 | 1982 |
+
+Row F (Xenova/ms-marco-MiniLM-L-6-v2 over hybrid top-20): better on ids 4, 10, 11, 12, 17, 18, 20; worse on 1, 2, 16; still missing 3, 7, 9, 13.
+Raises hit@1 and MRR but not hit@5, costs ~2 s/question on CPU, and hurt paper-level recall slightly (id 3).
+Key point: with the reranker hit@3 = hit@5 = 0.80, so sending 3 chunks instead of 5 to the model could cut input tokens ~40% at no loss on this eval.
