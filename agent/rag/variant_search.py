@@ -1,0 +1,93 @@
+import json
+import re
+from pathlib import Path
+
+import chromadb
+from fastembed import TextEmbedding
+from rank_bm25 import BM25Okapi
+
+from agent.rag.index import MODEL_NAME, COLLECTION
+
+ROOT = Path(__file__).parent.parent.parent
+VARIANTS_DIR = ROOT / "data" / "variants"
+RRF_K = 60
+
+_model = None
+_variants = {}
+
+
+def _get_model():
+    global _model
+    if _model is None:
+        _model = TextEmbedding(MODEL_NAME)
+    return _model
+
+
+def tokenize(text):
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+class Variant:
+    def __init__(self, name):
+        folder = VARIANTS_DIR / name
+        self.chunks = []
+        with open(folder / "chunks.jsonl", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    self.chunks.append(json.loads(line))
+        client = chromadb.PersistentClient(path=str(folder / "chroma"))
+        self.collection = client.get_collection(COLLECTION)
+        self.bm25 = BM25Okapi([tokenize(c["text"]) for c in self.chunks])
+
+    def vector(self, query, k=5):
+        vec = next(iter(_get_model().embed([query]))).tolist()
+        res = self.collection.query(query_embeddings=[vec], n_results=k)
+        hits = []
+        for i in range(len(res["ids"][0])):
+            meta = res["metadatas"][0][i]
+            hits.append({
+                "chunk_id": res["ids"][0][i],
+                "paper": meta["paper"],
+                "page_start": meta["page_start"],
+                "page_end": meta["page_end"],
+                "score": round(1 - res["distances"][0][i], 3),
+                "text": res["documents"][0][i],
+            })
+        return hits
+
+    def keyword(self, query, k=5):
+        scores = self.bm25.get_scores(tokenize(query))
+        order = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:k]
+        hits = []
+        for i in order:
+            c = self.chunks[i]
+            hits.append({
+                "chunk_id": c["chunk_id"],
+                "paper": c["paper"],
+                "page_start": c["page_start"],
+                "page_end": c["page_end"],
+                "score": float(scores[i]),
+                "text": c["text"],
+            })
+        return hits
+
+    def hybrid(self, query, k=5, pool=20):
+        fused = {}
+        for hits in (self.vector(query, k=pool), self.keyword(query, k=pool)):
+            for rank, h in enumerate(hits, start=1):
+                entry = fused.setdefault(h["chunk_id"], {"hit": h, "score": 0.0})
+                entry["score"] += 1 / (RRF_K + rank)
+        ranked = sorted(fused.values(), key=lambda x: x["score"], reverse=True)[:k]
+        results = []
+        for r in ranked:
+            h = dict(r["hit"])
+            h["score"] = r["score"]
+            results.append(h)
+        return results
+
+
+def get_methods(name):
+    if name not in _variants:
+        _variants[name] = Variant(name)
+    v = _variants[name]
+    return {"vector": v.vector, "bm25": v.keyword, "hybrid": v.hybrid}

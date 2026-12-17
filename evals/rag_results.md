@@ -101,3 +101,15 @@ Methods: vector (bge-small cosine), BM25 (rank_bm25), hybrid (RRF, k=60, pool 20
 Hybrid wins vs vector: ids 2, 8, 10, 12, 14, 16, 17. Vector wins vs hybrid: 3, 9, 11, 18. All miss: 7, 13.
 Takeaways: hybrid improves ranking (MRR +0.06, hit@3 +0.10) and fixes keyword-style misses (12, 16) but loses two
 natural-wording hits (3, 9) because BM25 has no synonyms. Next: query rewriting for 7 and 13, and test a vector-weighted fusion on held-out questions.
+
+
+## Ablation: chunking (hybrid retrieval, 20 questions, Dec 17)
+| row | chunks | avg pages | hit@1 | hit@3 | hit@5 | MRR@5 | natural h@5 | paraphrase h@5 | ms |
+|---|---|---|---|---|---|---|---|---|---|
+| A baseline 384w / ov48 | 788 | 1.78 | 0.40 | 0.70 | 0.80 | 0.564 | 0.33 | 1.00 | 28 |
+| B chunk 192w | 1810 | 1.39 | 0.40 | 0.65 | 0.70 | 0.527 | 0.33 | 0.86 | 35 |
+| C chunk 768w | 375 | 2.53 | 0.40 | 0.65 | 0.70 | 0.521 | 0.17 | 0.93 | 28 |
+| D overlap 0 | 690 | 1.77 | 0.40 | 0.60 | 0.65 | 0.496 | 0.33 | 0.79 | 24 |
+| E overlap 96 | 908 | 1.79 | 0.45 | 0.60 | 0.70 | 0.539 | 0.33 | 0.86 | 22 |
+
+Takeaways: nothing beat the baseline. Zero overlap was worst (answers cut at chunk boundaries). 768-word chunks lost even with a wider page range (and exceed the 512-token embedder limit). Natural-question hit rate did not respond to chunking, so that is a retrieval-wording problem.

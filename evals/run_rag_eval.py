@@ -1,10 +1,12 @@
 import json
 import sys
+import time
 from pathlib import Path
 
 from agent.rag.search import search as vector_search
 from agent.rag.bm25 import search_bm25
 from agent.rag.hybrid import search_hybrid
+from agent.rag.variant_search import get_methods
 
 METHODS = {"vector": vector_search, "bm25": search_bm25, "hybrid": search_hybrid}
 
@@ -71,24 +73,37 @@ def main():
     method = "vector"
     if "--method" in sys.argv:
         method = sys.argv[sys.argv.index("--method") + 1]
-    search = METHODS[method]
-    out_file = RESULTS_FILE if method == "vector" else RESULTS_FILE.with_name(f"rag_results_{method}.md")
-    print(f"Method: {method}\n")
+    variant = None
+    if "--variant" in sys.argv:
+        variant = sys.argv[sys.argv.index("--variant") + 1]
+
+    methods = get_methods(variant) if variant else METHODS
+    search = methods[method]
+    tag = f"{variant}_{method}" if variant else method
+    if method == "vector" and not variant:
+        out_file = RESULTS_FILE
+    else:
+        out_file = RESULTS_FILE.with_name(f"rag_results_{tag}.md")
+    print(f"Method: {method}  Variant: {variant or 'default'}\n")
 
     cases = load_cases()
     answerable = [c for c in cases if c.get("answerable", True)]
     unanswerable = [c for c in cases if not c.get("answerable", True)]
 
-    chunk_ranks, paper_ranks, styles = [], [], []
+    search("warm up", k=K)  # load models before timing
+    chunk_ranks, paper_ranks, styles, times = [], [], [], []
     print(f"{'id':>3} {'style':<10} {'chunk rank':<11} {'paper rank':<11} question")
     for c in answerable:
+        t0 = time.perf_counter()
         hits = search(c["question"], k=K)
+        times.append((time.perf_counter() - t0) * 1000)
         cr = first_rank(hits, lambda h: is_right_chunk(h, c))
         pr = first_rank(hits, lambda h: is_right_paper(h, c))
         chunk_ranks.append(cr)
         paper_ranks.append(pr)
         styles.append(c["style"])
         print(f"{c['id']:>3} {c['style']:<10} {str(cr):<11} {str(pr):<11} {c['question'][:60]}")
+    avg_ms = sum(times) / len(times)
 
     chunk = summarize(chunk_ranks)
     paper = summarize(paper_ranks)
@@ -118,19 +133,20 @@ def main():
         print(f"  {name}: {v:.3f}")
     for s, v in by_style.items():
         print(f"{s}: hit@5 {v['hit@5']:.3f}  mrr@5 {v['mrr@5']:.3f}")
+    print(f"Avg retrieval latency: {avg_ms:.0f} ms")
 
     if "--save" in sys.argv:
         write_results(answerable, chunk, paper, by_style, unanswerable, top_scores,
-                      chunk_ranks, paper_ranks, out_file, method)
+                      chunk_ranks, paper_ranks, out_file, tag, avg_ms)
         print(f"\nSaved to {out_file}")
 
 
 def write_results(answerable, chunk, paper, by_style, unanswerable, top_scores,
-                  chunk_ranks, paper_ranks, out_file, method):
+                  chunk_ranks, paper_ranks, out_file, method, avg_ms):
     lines = []
     lines.append("# RAG retrieval results\n")
     lines.append(f"Method: **{method}**. Eval set: `rag_cases.jsonl`, {len(answerable)} answerable questions. "
-                 f"Top-{K} retrieval.\n")
+                 f"Top-{K} retrieval. Avg retrieval latency: {avg_ms:.0f} ms.\n")
     lines.append("## Chunk-level (true paper AND true page inside the chunk's page range)\n")
     lines.append("| metric | value |\n|---|---|")
     for name, v in chunk.items():
