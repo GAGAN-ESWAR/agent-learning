@@ -139,3 +139,11 @@ Answer accuracy tracks hit@5 (retrieval is the ceiling). Remaining misses (3, 9,
 Unanswerable: 3/4 abstained in every config; the Transformer question leaks (reference-number attribution).
 Next: query rewriting for natural questions; keep a vector-score gate under hybrid; prompt fix so citations use titles, not source numbers.
 Timing note: latency varies by run (hybrid 13-28 ms, reranker 1.5-2.1 s), so only the order of magnitude matters.
+
+
+## Before / after (corrected eval, 384w/ov48)
+| | hit@1 | hit@3 | hit@5 | MRR@5 | natural hit@5 |
+|---|---|---|---|---|---|
+| vector only | 0.35 | 0.60 | 0.80 | 0.503 | 0.67 |
+| hybrid (BM25 + vector, RRF) | 0.40 | 0.70 | 0.85 | 0.574 | 0.50 |
+Resume line: hit@3 60% -> 70%, MRR 0.50 -> 0.57 (n=20). Caveat: hybrid hurts natural-wording questions; answer accuracy measured for hybrid only (17/20).
