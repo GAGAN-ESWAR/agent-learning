@@ -29,8 +29,11 @@ CREATE TABLE IF NOT EXISTS facts (
 """
 
 
-def connect(path=DB_PATH):
-    # path=":memory:" gives a throwaway database that lives only in RAM (good for tests)
+def connect(path=None):
+    # path=":memory:" gives a throwaway database that lives only in RAM (good for tests).
+    # With no path we use DB_PATH, looked up now so tests can point it somewhere else.
+    if path is None:
+        path = DB_PATH
     if str(path) != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(path))
