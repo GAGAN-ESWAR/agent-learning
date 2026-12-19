@@ -8,6 +8,7 @@ from fastembed.rerank.cross_encoder import TextCrossEncoder
 from rank_bm25 import BM25Okapi
 
 from agent.rag.index import MODEL_NAME, COLLECTION
+from agent.rag.rewrite import get_rewrites
 
 ROOT = Path(__file__).parent.parent.parent
 VARIANTS_DIR = ROOT / "data" / "variants"
@@ -81,9 +82,9 @@ class Variant:
             })
         return hits
 
-    def hybrid(self, query, k=5, pool=20):
+    def _fuse(self, lists, k):
         fused = {}
-        for hits in (self.vector(query, k=pool), self.keyword(query, k=pool)):
+        for hits in lists:
             for rank, h in enumerate(hits, start=1):
                 entry = fused.setdefault(h["chunk_id"], {"hit": h, "score": 0.0})
                 entry["score"] += 1 / (RRF_K + rank)
@@ -95,8 +96,18 @@ class Variant:
             results.append(h)
         return results
 
+    def hybrid(self, query, k=5, pool=20):
+        return self._fuse([self.vector(query, k=pool), self.keyword(query, k=pool)], k)
+
+    def rewrite_search(self, query, k=5, pool=20):
+        # the original question plus its rewrites; each gets a vector list and a BM25 list
+        lists = []
+        for q in [query] + get_rewrites(query):
+            lists.append(self.vector(q, k=pool))
+            lists.append(self.keyword(q, k=pool))
+        return self._fuse(lists, k)
+
     def rerank(self, query, k=5, pool=20):
-        # stage 1: hybrid gives 20 candidates. stage 2: cross-encoder rescores them.
         candidates = self.hybrid(query, k=pool, pool=pool)
         scores = list(_get_reranker().rerank(query, [c["text"] for c in candidates]))
         order = sorted(range(len(candidates)), key=lambda i: scores[i], reverse=True)[:k]
@@ -112,4 +123,5 @@ def get_methods(name):
     if name not in _variants:
         _variants[name] = Variant(name)
     v = _variants[name]
-    return {"vector": v.vector, "bm25": v.keyword, "hybrid": v.hybrid, "rerank": v.rerank}
+    return {"vector": v.vector, "bm25": v.keyword, "hybrid": v.hybrid,
+            "rerank": v.rerank, "rewrite": v.rewrite_search}
