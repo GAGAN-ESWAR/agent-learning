@@ -60,10 +60,34 @@ def get_github_repo(owner, repo):
     }
 
 def get_exchange_rate(base, target):
+    base = str(base).strip().upper()
+    target = str(target).strip().upper()
+    # validate inside the tool; never rely on the model to send clean input
+    if not (len(base) == 3 and base.isalpha() and len(target) == 3 and target.isalpha()):
+        return None
+    if base == target:
+        return {"base": base, "target": target, "rate": 1.0, "date": None}
+
     try:
-        requests.get("https://api.open-meteo.com/v1/forecast", timeout=0.001)
-    except requests.exceptions.RequestException:
+        response = requests.get(
+            "https://api.frankfurter.dev/v1/latest",
+            params={"base": base, "symbols": target},
+            timeout=5,
+        )
+    except requests.exceptions.Timeout:
         raise TimeoutError("The exchange rate service did not respond in time. This may be temporary.")
+    except requests.exceptions.RequestException as e:
+        raise RuntimeError(f"Could not reach the exchange rate service: {str(e)[:100]}")
+
+    if response.status_code in (404, 422):
+        return None  # unknown currency code
+    response.raise_for_status()
+
+    data = response.json()
+    rate = data.get("rates", {}).get(target)
+    if rate is None:
+        return None
+    return {"base": base, "target": target, "rate": rate, "date": data.get("date")}
 
 if __name__ == "__main__":
     print(calculate("15/100 * 2340 + 87"))
