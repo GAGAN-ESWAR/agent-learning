@@ -48,6 +48,18 @@ def check_final(scenario, facts):
     return problems
 
 
+def check_stored_text(scenario, conn):
+    # looks at everything saved in the messages table and the session summaries
+    spec = scenario.get("final_stored_text", {})
+    texts = [r["content"] for r in conn.execute("SELECT content FROM messages")]
+    texts += [r["summary"] for r in conn.execute("SELECT summary FROM sessions")]
+    problems = []
+    for word in spec.get("must_not_contain", []):
+        if any(word.lower() in t.lower() for t in texts):
+            problems.append(f"saved messages or summaries contain forbidden text '{word}'")
+    return problems
+
+
 def main():
     scenarios = load_scenarios()
     tmp_dir = Path(tempfile.mkdtemp(prefix="memory_eval_"))
@@ -84,8 +96,9 @@ def main():
 
         conn = connect()
         facts = list_facts(conn)
-        conn.close()
         problems.extend(check_final(sc, facts))
+        problems.extend(check_stored_text(sc, conn))
+        conn.close()
 
         if problems:
             print(f"FAIL {sc['id']}")

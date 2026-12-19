@@ -13,6 +13,7 @@ from agent.memory.store import connect, new_session, get_session, add_message
 from agent.memory.facts import recall
 from agent.memory.buffer import build_context, maybe_summarize
 from agent.memory.extract import learn
+from agent.memory.redact import redact
 
 
 client = genai.Client()
@@ -240,9 +241,10 @@ def log_run(question, result):
     record = {
         "time": datetime.datetime.now().isoformat(timespec="seconds"),
         "model": MODEL,
-        "question": question,
+        "question": redact(question),
         **result,
     }
+    record["answer"] = redact(record.get("answer") or "")
     with open(LOG_FILE, "a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
@@ -292,8 +294,9 @@ def run_agent(question, session_id=None, use_memory=False):
         system = build_system(facts, ctx["summary"])
         result = run_agent_core(question, history_to_contents(ctx["messages"]), system)
 
-        add_message(conn, session_id, "user", question)
-        add_message(conn, session_id, "assistant", result["answer"] or "")
+        # secrets are hidden before anything is saved
+        add_message(conn, session_id, "user", redact(question))
+        add_message(conn, session_id, "assistant", redact(result["answer"] or ""))
 
         # housekeeping after answering: it changes what the NEXT turn sees
         memory_cost = 0.0
