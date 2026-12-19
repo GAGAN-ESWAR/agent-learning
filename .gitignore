@@ -6,3 +6,5 @@ data/papers/*.pdf
 data/processed/
 data/chroma/
 data/variants/
+data/memory.db
+evals/rewrites_cache.jsonl
