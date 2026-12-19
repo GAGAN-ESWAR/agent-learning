@@ -1,91 +1,91 @@
 {
-  "date": "2026-12-11T22:46:21",
+  "date": "2026-12-19T18:57:20",
   "model": "gemini-3.1-flash-lite",
   "passed": 10,
   "total": 10,
   "pass_rate": 100.0,
-  "total_cost": 0.00291,
-  "avg_latency_seconds": 2.67,
+  "total_cost": 0.003762,
+  "avg_latency_seconds": 5.84,
   "cases": [
     {
       "id": 1,
       "status": "pass",
       "problems": [],
       "model_calls": 2,
-      "cost": 0.00029775,
-      "seconds": 3.91
+      "cost": 0.00040574999999999997,
+      "seconds": 1.37
     },
     {
       "id": 2,
       "status": "pass",
       "problems": [],
       "model_calls": 2,
-      "cost": 0.0002735,
-      "seconds": 5.29
+      "cost": 0.00038500000000000003,
+      "seconds": 3.15
     },
     {
       "id": 3,
       "status": "pass",
       "problems": [],
       "model_calls": 1,
-      "cost": 0.00011575,
-      "seconds": 0.69
+      "cost": 0.0001715,
+      "seconds": 0.49
     },
     {
       "id": 4,
       "status": "pass",
       "problems": [],
       "model_calls": 2,
-      "cost": 0.00033425,
-      "seconds": 2.62
+      "cost": 0.00040974999999999996,
+      "seconds": 1.93
     },
     {
       "id": 5,
       "status": "pass",
       "problems": [],
       "model_calls": 3,
-      "cost": 0.00045,
-      "seconds": 3.89
+      "cost": 0.00062025,
+      "seconds": 3.27
     },
     {
       "id": 6,
       "status": "pass",
       "problems": [],
-      "model_calls": 3,
-      "cost": 0.00047175,
-      "seconds": 1.54
+      "model_calls": 2,
+      "cost": 0.00040075,
+      "seconds": 1.04
     },
     {
       "id": 7,
       "status": "pass",
       "problems": [],
       "model_calls": 2,
-      "cost": 0.00026900000000000003,
-      "seconds": 1.41
+      "cost": 0.00037450000000000005,
+      "seconds": 1.37
     },
     {
       "id": 8,
       "status": "pass",
       "problems": [],
       "model_calls": 2,
-      "cost": 0.00027675,
-      "seconds": 1.31
+      "cost": 0.000377,
+      "seconds": 43.09
     },
     {
       "id": 9,
       "status": "pass",
       "problems": [],
       "model_calls": 1,
-      "cost": 0.0001195,
-      "seconds": 3.36
+      "cost": 0.00017375,
+      "seconds": 0.57
     },
     {
       "id": 10,
       "status": "pass",
       "problems": [],
       "model_calls": 2,
-      "cost": 0.00030199999999999997,
-      "seconds": 2.7
+      "cost": 0.0004435,
+      "seconds": 2.13
     }
   ]
 }
